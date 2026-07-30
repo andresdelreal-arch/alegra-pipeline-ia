@@ -74,7 +74,7 @@ if submit:
             try:
                 # Llamada a Llama 3 a través de Groq
                 completion = client.chat.completions.create(
-                    model="llama3-8b-8192",
+                    model="llama-3.1-8b-instant",
                     messages=[
                         {"role": "system", "content": "Eres un asistente estricto con el formato solicitado."},
                         {"role": "user", "content": prompt}
