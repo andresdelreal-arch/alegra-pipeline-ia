@@ -1,3 +1,46 @@
+import streamlit as st
+import os
+from groq import Groq
+
+# 1. Configuración de la página
+st.set_page_config(page_title="Alegra Pipeline AI", page_icon="🚀", layout="wide")
+st.title("🚀 Alegra: AI Lead Scoring & Outreach")
+st.markdown("Herramienta inteligente para reducir el **24% de leads sin respuesta** mediante priorización y contacto en los primeros **5 minutos**.")
+st.divider()
+
+# 2. Conexión segura con Groq
+API_KEY = os.environ.get("GROQ_API_KEY")
+
+if not API_KEY:
+    st.error("⚠️ Falta configurar la clave GROQ_API_KEY en los Secrets de Streamlit.")
+    st.stop()
+
+client = Groq(api_key=API_KEY)
+
+# 3. Interfaz para ingresar datos del Lead
+st.subheader("Datos del Nuevo Lead")
+
+with st.form("lead_form"):
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        lead_name = st.text_input("Nombre del Lead", placeholder="Ej: María Gómez")
+        empresa = st.text_input("Nombre del Negocio/Empresa", placeholder="Ej: Tienda La Bendición")
+        
+    with col2:
+        tiempo = st.selectbox("Tiempo desde el registro", [
+            "Menos de 5 minutos", 
+            "1 a 2 horas", 
+            "Más de 24 horas"
+        ])
+        origen = st.selectbox("Origen del Lead", [
+            "Búsqueda Orgánica (Google)", 
+            "Anuncio de Facebook/Instagram", 
+            "Recomendación"
+        ])
+        
+    submit = st.form_submit_button("Analizar Lead y Generar Warm-up ⚡")
+
 # 4. Lógica de la Inteligencia Artificial
 if submit:
     if not lead_name or not empresa:
