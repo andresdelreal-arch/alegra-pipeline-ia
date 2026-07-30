@@ -64,6 +64,3 @@ if submit:
                 
             except Exception as e:
                 st.error(f"Error de conexión con la IA: {e}")
-                
-            except Exception as e:
-                st.error(f"Error de conexión con la IA: {e}")
